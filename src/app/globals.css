@@ -1,26 +1,97 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 240, 245; /* Lavender Blush */
+  --background-end-rgb: 255, 228, 225; /* Misty Rose */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(var(--background-end-rgb))
+  )
+  rgb(var(--background-start-rgb));
+  overflow: hidden;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+@layer components {
+  /* Premium Glassmorphism (Reclaimed) */
+  .glass-premium {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.15);
+    border-radius: 28px;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Moving Mesh Gradient Background */
+  .mesh-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background-color: #fff0f5;
+    overflow: hidden;
+  }
+
+  .mesh-bg-gradient {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: 
+      radial-gradient(circle at 10% 20%, hsla(330, 100%, 93%, 1) 0, transparent 40%),
+      radial-gradient(circle at 90% 10%, hsla(280, 100%, 95%, 1) 0, transparent 40%),
+      radial-gradient(circle at 30% 90%, hsla(350, 100%, 92%, 1) 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, hsla(20, 100%, 95%, 1) 0, transparent 40%);
+    filter: blur(80px);
+    animation: mesh-rotate 30s linear infinite;
+  }
+
+  @keyframes mesh-rotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  /* Custom Typography */
+  .cursive-serif {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  /* 3D Pop Animation */
+  .pop-text-3d {
+    text-shadow: 
+      0 1px 0 #ffb6c1,
+      0 2px 0 #ff69b4,
+      0 3px 0 #ff1493,
+      0 4px 0 #db7093,
+      0 5px 0 #c71585,
+      0 6px 1px rgba(0,0,0,.1),
+      0 0 10px rgba(255,255,255,.5),
+      0 1px 5px rgba(0,0,0,.3),
+      0 3px 10px rgba(0,0,0,.2),
+      0 5px 20px rgba(0,0,0,.25);
+  }
 }
